@@ -1,0 +1,14 @@
+{
+	"folders": [
+		{
+			"path": "."
+		},
+		{
+			"path": "../GameMaker_Project"
+		},
+		{
+			"path": "../tictactoe"
+		}
+	],
+	"settings": {}
+}

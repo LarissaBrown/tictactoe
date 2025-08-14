@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Game Menu - Tic Tac Toe & Five in a Row</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Menu Screen -->
+        <div id="menuScreen" class="screen active">
+            <header>
+                <h1>Game Menu</h1>
+                <p class="subtitle">Choose your game mode</p>
+            </header>
+            
+            <div class="menu-options">
+                <button class="menu-btn classic-btn" onclick="startGame('classic')">
+                    <div class="btn-content">
+                        <h3>Classic Tic Tac Toe</h3>
+                        <p>3x3 grid • 3 in a row to win</p>
+                        <div class="game-preview classic-preview">
+                            <div class="mini-board">
+                                <div class="mini-cell">X</div>
+                                <div class="mini-cell">O</div>
+                                <div class="mini-cell">X</div>
+                                <div class="mini-cell">O</div>
+                                <div class="mini-cell">X</div>
+                                <div class="mini-cell">O</div>
+                                <div class="mini-cell"></div>
+                                <div class="mini-cell"></div>
+                                <div class="mini-cell"></div>
+                            </div>
+                        </div>
+                    </div>
+                </button>
+                
+                <button class="menu-btn five-row-btn" onclick="startGame('five')">
+                    <div class="btn-content">
+                        <h3>Five in a Row</h3>
+                        <p>5x5 grid • 5 in a row to win</p>
+                        <div class="game-preview five-preview">
+                            <div class="mini-board-five">
+                                <div class="mini-cell-five">X</div>
+                                <div class="mini-cell-five">O</div>
+                                <div class="mini-cell-five">X</div>
+                                <div class="mini-cell-five">O</div>
+                                <div class="mini-cell-five">X</div>
+                                <div class="mini-cell-five">O</div>
+                                <div class="mini-cell-five">X</div>
+                                <div class="mini-cell-five">O</div>
+                                <div class="mini-cell-five">X</div>
+                                <div class="mini-cell-five">O</div>
+                                <div class="mini-cell-five">X</div>
+                                <div class="mini-cell-five">O</div>
+                                <div class="mini-cell-five">X</div>
+                                <div class="mini-cell-five">O</div>
+                                <div class="mini-cell-five">X</div>
+                                <div class="mini-cell-five">O</div>
+                                <div class="mini-cell-five">X</div>
+                                <div class="mini-cell-five">O</div>
+                                <div class="mini-cell-five">X</div>
+                                <div class="mini-cell-five">O</div>
+                                <div class="mini-cell-five">X</div>
+                                <div class="mini-cell-five">O</div>
+                                <div class="mini-cell-five">X</div>
+                                <div class="mini-cell-five">O</div>
+                                <div class="mini-cell-five">X</div>
+                                <div class="mini-cell-five">O</div>
+                            </div>
+                        </div>
+                    </div>
+                </button>
+            </div>
+            
+            <div class="menu-footer">
+                <p>Both games feature intelligent computer opponents!</p>
+            </div>
+        </div>
+        
+        <!-- Classic Game Screen -->
+        <div id="classicGameScreen" class="screen">
+            <header>
+                <h1>Classic Tic Tac Toe</h1>
+                <div class="status" id="classicStatus">Your turn (X)</div>
+            </header>
+            
+            <div class="game-board classic-board" id="classicGameBoard">
+                <div class="cell" data-index="0"></div>
+                <div class="cell" data-index="1"></div>
+                <div class="cell" data-index="2"></div>
+                <div class="cell" data-index="3"></div>
+                <div class="cell" data-index="4"></div>
+                <div class="cell" data-index="5"></div>
+                <div class="cell" data-index="6"></div>
+                <div class="cell" data-index="7"></div>
+                <div class="cell" data-index="8"></div>
+            </div>
+            
+            <div class="controls">
+                <button id="classicResetBtn" class="reset-btn">New Game</button>
+                <button class="menu-return-btn" onclick="returnToMenu()">Back to Menu</button>
+            </div>
+            
+            <div class="score-board">
+                <div class="score-item">
+                    <span class="player">You (X)</span>
+                    <span class="score" id="classicPlayerScore">0</span>
+                </div>
+                <div class="score-item">
+                    <span class="player">Computer (O)</span>
+                    <span class="score" id="classicComputerScore">0</span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Five in a Row Game Screen -->
+        <div id="fiveGameScreen" class="screen">
+            <header>
+                <h1>Five in a Row</h1>
+                <div class="status" id="fiveStatus">Your turn (X)</div>
+            </header>
+            
+            <div class="game-board five-board" id="fiveGameBoard">
+                <div class="cell-five" data-index="0"></div>
+                <div class="cell-five" data-index="1"></div>
+                <div class="cell-five" data-index="2"></div>
+                <div class="cell-five" data-index="3"></div>
+                <div class="cell-five" data-index="4"></div>
+                <div class="cell-five" data-index="5"></div>
+                <div class="cell-five" data-index="6"></div>
+                <div class="cell-five" data-index="7"></div>
+                <div class="cell-five" data-index="8"></div>
+                <div class="cell-five" data-index="9"></div>
+                <div class="cell-five" data-index="10"></div>
+                <div class="cell-five" data-index="11"></div>
+                <div class="cell-five" data-index="12"></div>
+                <div class="cell-five" data-index="13"></div>
+                <div class="cell-five" data-index="14"></div>
+                <div class="cell-five" data-index="15"></div>
+                <div class="cell-five" data-index="16"></div>
+                <div class="cell-five" data-index="17"></div>
+                <div class="cell-five" data-index="18"></div>
+                <div class="cell-five" data-index="19"></div>
+                <div class="cell-five" data-index="20"></div>
+                <div class="cell-five" data-index="21"></div>
+                <div class="cell-five" data-index="22"></div>
+                <div class="cell-five" data-index="23"></div>
+                <div class="cell-five" data-index="24"></div>
+            </div>
+            
+            <div class="controls">
+                <button id="fiveResetBtn" class="reset-btn">New Game</button>
+                <button class="menu-return-btn" onclick="returnToMenu()">Back to Menu</button>
+            </div>
+            
+            <div class="score-board">
+                <div class="score-item">
+                    <span class="player">You (X)</span>
+                    <span class="score" id="fivePlayerScore">0</span>
+                </div>
+                <div class="score-item">
+                    <span class="player">Computer (O)</span>
+                    <span class="score" id="fiveComputerScore">0</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html> 
